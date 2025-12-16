@@ -163,6 +163,11 @@ void CEcoTaskScheduler1Lab_C761620F_UpdateSchedule(void) {
         }
     }
 
+    if (g_pCurrentTask != 0 && g_pCurrentTask->m_bCompleted == 0) {
+        g_pNextTask = (CEcoTask1Lab_C761620F*)g_pCurrentTask;
+        return; 
+    }
+
     /* 2. Выбираем следующую задачу */
     g_pNextTask = 0;
     for(i = 0; i < MAX_STATIC_TASK_COUNT; i++) {
